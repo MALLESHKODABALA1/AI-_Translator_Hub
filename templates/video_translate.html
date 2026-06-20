@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Video Translation | AI Translator Hub{% endblock %}
+{% block header_title %}Video Translation{% endblock %}
+{% block header_subtitle %}Upload video files, extract speech audio, convert to text, then translate the result.{% endblock %}
+
+{% block content %}
+<section class="translator-shell">
+    <form id="videoTranslateForm" action="{{ url_for('translate_video') }}" method="post" enctype="multipart/form-data">
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label" for="videoSourceLanguage">Source language (spoken in video)</label>
+                <select id="videoSourceLanguage" name="source_language" class="form-select">
+                    {% for code, name in languages.items() if code != "auto" %}
+                        <option value="{{ code }}" {% if source_language == code or (not source_language and code == "en") %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="videoTargetLanguage">Target language</label>
+                <select id="videoTargetLanguage" name="target_language" class="form-select">
+                    {% for code, name in languages.items() if code != "auto" %}
+                        <option value="{{ code }}" {% if target_language == code or (not target_language and code == "hi") %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="videoInput">Video file</label>
+                <input id="videoInput" class="form-control" name="video" type="file" accept=".mp4,.avi,.mov,.mkv,.webm" required>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">
+            <span class="spinner-border spinner-border-sm d-none me-2" id="videoSpinner"></span>
+            <i class="bi bi-camera-video"></i> Extract and Translate
+        </button>
+    </form>
+</section>
+
+{% if video_filename %}
+<section class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Uploaded Video</h2>
+            <video class="img-fluid rounded border w-100" controls>
+                <source src="{{ url_for('static', filename='uploads/' ~ video_filename) }}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Extracted Speech</h2>
+            <pre class="result-box">{{ extracted_text }}</pre>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Translated Text</h2>
+            <pre id="videoTranslatedText" class="result-box">{{ translated_text }}</pre>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" type="button" data-copy-target="videoTranslatedText">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+                <button class="btn btn-outline-success btn-sm" type="button" data-speak-target="videoTranslatedText" data-language-target="videoTargetLanguage">
+                    <i class="bi bi-volume-up"></i> Speak
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('videoTranslateForm').addEventListener('submit', function() {
+    document.getElementById('videoSpinner').classList.remove('d-none');
+});
+</script>
+{% endblock %}

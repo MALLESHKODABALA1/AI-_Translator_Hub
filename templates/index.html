@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | AI Translator Hub{% endblock %}
+{% block header_title %}AI Translator Hub{% endblock %}
+{% block header_subtitle %}Translate typed text, microphone input, and image-to-text results from one modern dashboard.{% endblock %}
+
+{% block content %}
+<section class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-3">
+        <a class="feature-card" href="{{ url_for('text_page') }}">
+            <i class="bi bi-input-cursor-text"></i>
+            <h2>Text Translation</h2>
+            <p>Type, translate, copy, speak, and save results.</p>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="feature-card" href="{{ url_for('voice_page') }}">
+            <i class="bi bi-mic"></i>
+            <h2>Voice Translation</h2>
+            <p>Use your browser microphone to capture speech.</p>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="feature-card" href="{{ url_for('image_page') }}">
+            <i class="bi bi-card-image"></i>
+            <h2>Image to Text Translation</h2>
+            <p>Upload images, extract readable text, and translate it.</p>
+        </a>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <a class="feature-card" href="{{ url_for('history') }}">
+            <i class="bi bi-clock-history"></i>
+            <h2>History</h2>
+            <p>{{ total_translations }} saved translations ready to review.</p>
+        </a>
+    </div>
+</section>
+
+<section class="content-panel">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="section-title mb-0">Recent Translations</h2>
+        <a href="{{ url_for('history') }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-arrow-right"></i> View all
+        </a>
+    </div>
+    {% if recent_items %}
+        <div class="row g-3">
+            {% for item in recent_items %}
+                <div class="col-md-6">
+                    <div class="recent-card">
+                        <span class="badge text-bg-light text-capitalize">{{ item.input_type }}</span>
+                        <p class="fw-semibold mb-1">{{ item.original_text[:120] }}{% if item.original_text|length > 120 %}...{% endif %}</p>
+                        <p class="text-primary mb-0">{{ item.translated_text[:120] }}{% if item.translated_text|length > 120 %}...{% endif %}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="text-muted mb-0">No translations yet. Start with text, voice, or image-to-text translation.</p>
+    {% endif %}
+</section>
+{% endblock %}

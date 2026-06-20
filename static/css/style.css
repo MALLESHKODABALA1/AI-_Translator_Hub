@@ -1,0 +1,166 @@
+:root {
+    --ink: #162033;
+    --muted: #667085;
+    --line: #d9e2ef;
+    --blue: #246bfe;
+    --teal: #0f9f8f;
+    --rose: #e84a7a;
+    --surface: #ffffff;
+    --page: #f5f7fb;
+}
+
+body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-navbar {
+    background: #101a2d;
+    box-shadow: 0 10px 30px rgba(16, 26, 45, 0.18);
+}
+
+.gradient-header {
+    background:
+        linear-gradient(120deg, rgba(36, 107, 254, 0.95), rgba(15, 159, 143, 0.88)),
+        url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1800&q=80");
+    background-position: center;
+    background-size: cover;
+}
+
+.text-white-75 {
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 8px;
+    color: white;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+}
+
+.feature-card {
+    display: block;
+    min-height: 230px;
+    padding: 1.4rem;
+    color: var(--ink);
+    text-decoration: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 16px 40px rgba(28, 39, 64, 0.08);
+    transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(36, 107, 254, 0.4);
+    box-shadow: 0 22px 48px rgba(28, 39, 64, 0.14);
+}
+
+.feature-card i {
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 1.1rem;
+    border-radius: 8px;
+    color: white;
+    background: linear-gradient(135deg, var(--blue), var(--teal));
+    font-size: 1.45rem;
+}
+
+.feature-card h2,
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 750;
+}
+
+.feature-card p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.content-panel,
+.translator-shell {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1.35rem;
+    box-shadow: 0 16px 40px rgba(28, 39, 64, 0.08);
+}
+
+.recent-card {
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fbfcff;
+}
+
+.translator-textarea {
+    min-height: 260px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.form-label {
+    font-weight: 650;
+}
+
+.form-status {
+    min-height: 1.5rem;
+    color: var(--muted);
+}
+
+.result-box {
+    min-height: 210px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #f8fafc;
+    font-family: inherit;
+}
+
+.history-table th {
+    color: var(--muted);
+    font-size: 0.82rem;
+    text-transform: uppercase;
+}
+
+.history-text {
+    max-width: 260px;
+    white-space: normal;
+    word-break: break-word;
+}
+
+.btn {
+    border-radius: 8px;
+    font-weight: 650;
+}
+
+.btn-primary {
+    background: var(--blue);
+    border-color: var(--blue);
+}
+
+@media (max-width: 767px) {
+    .gradient-header .display-5 {
+        font-size: 2rem;
+    }
+
+    .translator-textarea {
+        min-height: 190px;
+    }
+
+    .feature-card {
+        min-height: auto;
+    }
+}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block title %}Image to Text Translation | AI Translator Hub{% endblock %}
+{% block header_title %}Image to Text Translation{% endblock %}
+{% block header_subtitle %}Upload PNG or JPG images, extract readable text with OCR, then translate the text.{% endblock %}
+
+{% block content %}
+<section class="translator-shell">
+    <form id="imageTranslateForm" action="{{ url_for('translate_image') }}" method="post" enctype="multipart/form-data">
+        <div class="row g-3 mb-3">
+            <div class="col-md-4">
+                <label class="form-label" for="imageSourceLanguage">Source language in image</label>
+                <select id="imageSourceLanguage" name="source_language" class="form-select">
+                    {% for code, name in languages.items() %}
+                        <option value="{{ code }}" {% if source_language == code or (not source_language and code == "auto") %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="imageTargetLanguage">Target language</label>
+                <select id="imageTargetLanguage" name="target_language" class="form-select">
+                    {% for code, name in languages.items() if code != "auto" %}
+                        <option value="{{ code }}" {% if target_language == code or (not target_language and code == "hi") %}selected{% endif %}>{{ name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="imageInput">Image file</label>
+                <input id="imageInput" class="form-control" name="image" type="file" accept=".png,.jpg,.jpeg" required>
+            </div>
+        </div>
+        <button class="btn btn-primary" type="submit">
+            <span class="spinner-border spinner-border-sm d-none me-2" id="imageSpinner"></span>
+            <i class="bi bi-card-image"></i> Extract Text and Translate
+        </button>
+    </form>
+</section>
+
+{% if preview_filename %}
+<section class="row g-4 mt-1">
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Uploaded Image</h2>
+            <img class="img-fluid rounded border" src="{{ url_for('static', filename='uploads/' ~ preview_filename) }}" alt="Uploaded image preview">
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Extracted Text</h2>
+            <pre class="result-box">{{ extracted_text }}</pre>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="content-panel h-100">
+            <h2 class="section-title">Translated Text</h2>
+            <pre id="imageTranslatedText" class="result-box">{{ translated_text }}</pre>
+            <div class="d-flex gap-2">
+                <button class="btn btn-outline-secondary btn-sm" type="button" data-copy-target="imageTranslatedText">
+                    <i class="bi bi-clipboard"></i> Copy
+                </button>
+                <button class="btn btn-outline-success btn-sm" type="button" data-speak-target="imageTranslatedText" data-language-target="imageTargetLanguage">
+                    <i class="bi bi-volume-up"></i> Speak
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

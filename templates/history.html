@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}History | AI Translator Hub{% endblock %}
+{% block header_title %}Translation History{% endblock %}
+{% block header_subtitle %}Review previous text, voice, and image translations saved in SQLite.{% endblock %}
+
+{% block content %}
+<section class="content-panel">
+    <div class="table-responsive">
+        <table class="table align-middle history-table">
+            <thead>
+            <tr>
+                <th>Type</th>
+                <th>Target</th>
+                <th>Original Text</th>
+                <th>Translated Text</th>
+                <th>Date/Time</th>
+                <th></th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for item in items %}
+                <tr>
+                    <td><span class="badge text-bg-primary text-capitalize">{{ item.input_type }}</span></td>
+                    <td>{{ languages.get(item.target_language, item.target_language) }}</td>
+                    <td class="history-text">{{ item.original_text }}</td>
+                    <td class="history-text text-primary">{{ item.translated_text }}</td>
+                    <td>{{ item.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_history', id=item.id) }}" method="post" onsubmit="return confirm('Delete this history item?');">
+                            <button class="btn btn-sm btn-outline-danger" type="submit">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="text-center text-muted py-4">No saved translations yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
