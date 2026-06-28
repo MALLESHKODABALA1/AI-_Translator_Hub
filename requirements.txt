@@ -13,4 +13,5 @@ pandas>=2.2.3,<3.0.0
 easyocr>=1.7.2,<2.0.0
 moviepy==1.0.3
 SpeechRecognition==3.10.1
+aifc-backport==0.1.0
 pydub==0.25.1
